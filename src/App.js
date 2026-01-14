@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
-function App() {
+import CardDashboard from "./components/CardDashboard";
+import TableView from "./components/TableView";
+import MinimalUI from "./components/MinimalUI";
+import AdminPanel from "./components/AdminPanel";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div style={{ padding: 10, display: "flex", gap: 10 }}>
+        <Link to="/card">Card</Link>
+        <Link to="/table">Table</Link>
+        <Link to="/minimal">Minimal</Link>
+        <Link to="/admin">Admin</Link>
+      </div>
+
+      <Routes>
+        <Route path="/" element={<CardDashboard />} />
+        <Route path="/card" element={<CardDashboard />} />
+        <Route path="/table" element={<TableView />} />
+        <Route path="/minimal" element={<MinimalUI />} />
+        <Route path="/admin" element={<AdminPanel />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
